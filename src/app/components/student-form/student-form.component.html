@@ -1,0 +1,48 @@
+
+<div class="card">
+    <div class="card-body">
+        <form [formGroup]="stdForm" (ngSubmit)="onstdAdd()">
+            <div class="form-group">
+                <label for="name">name<sup>*</sup></label>
+                <input type="text" class="form-control"
+                formControlName = "name"
+                >
+            </div>
+
+             <div class="form-group">
+                <label for="email">email<sup>*</sup></label>
+                <input type="text" class="form-control"
+                formControlName = "email"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="class">class<sup>*</sup></label>
+                <input type="text" class="form-control"
+                formControlName = "class"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="city">city<sup>*</sup></label>
+                <input type="text" class="form-control"
+                formControlName = "city"
+                >
+            </div>
+
+            <div>
+                <button *ngIf="!isInEditMode"
+                 mat-raised-button color="primary" class="btn-block">
+                    Add 
+                </button>
+
+                <button
+                (click)="onUpdatestd()"
+                *ngIf="isInEditMode"
+                mat-raised-button color="accent" type="button" class="btn-block">
+                    Update 
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

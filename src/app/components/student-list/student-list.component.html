@@ -1,0 +1,45 @@
+<ng-container *ngIf="sInfo.length >0 ; else nostd" >
+    <table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>sr.No</th>
+            <th>name</th>
+            <th>email</th>
+            <th>class</th>
+            <th>city</th>
+            <th>edit</th>
+            <th>Remove</th>
+
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let a of sInfo; let i = index; ">
+            <td>{{i +1}}</td>
+            <td>{{a.name}}</td>
+            <td>{{a.email}}</td>
+            <td>{{a.class}}</td>
+            <td>{{a.city}}</td>
+            <td>
+                <button
+                (click)="onedit(a)"
+                mat-mini-fab color="primary">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </td>
+            <td>
+                <button
+                (click)="onRemovestd(a.id)"
+                mat-mini-fab color="accent">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+
+        </tr>
+    </tbody>
+</table>
+</ng-container>
+
+<ng-template #nostd>
+    <p class="alert alert-danger text-danger text-center"> No students found..... </p>
+</ng-template>
